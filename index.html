@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Visor Estereoscópico SBS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Visor SBS</h1>
+    <div class="actions">
+      <button id="btnVR" title="Entrar/Salir VR">🎟️ VR</button>
+      <button id="btnFullscreen" title="Pantalla completa">⛶</button>
+      <button id="btnReset" title="Restablecer controles">↺</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="uploader">
+        <label class="file-label">
+          <input id="fileInput" type="file" accept="image/*" multiple />
+          Cargar imagen (1 SBS o 2: L y R)
+        </label>
+        <label class="checkbox">
+          <input id="singleSbs" type="checkbox" />
+          La imagen es SBS (un solo archivo con L|R)
+        </label>
+        <label class="checkbox">
+          <input id="swapEyes" type="checkbox" />
+          Intercambiar ojos (L↔R)
+        </label>
+        <label class="checkbox">
+          <input id="fitHeight" type="checkbox" checked />
+          Ajustar a alto (recomendado en VR)
+        </label>
+      </div>
+
+      <div class="controls">
+        <div class="control">
+          <label>Zoom / Escala <span id="valScale">1.00×</span></label>
+          <input id="scale" type="range" min="0.5" max="2.0" step="0.01" value="1.00" />
+        </div>
+
+        <div class="control">
+          <label>Offset horizontal (paralaje fino) <span id="valHX">0 px</span></label>
+          <input id="offsetX" type="range" min="-200" max="200" step="1" value="0" />
+        </div>
+
+        <div class="control">
+          <label>Offset vertical <span id="valVY">0 px</span></label>
+          <input id="offsetY" type="range" min="-100" max="100" step="1" value="0" />
+        </div>
+
+        <div class="control">
+          <label>Separación visual (gap) <span id="valGap">0 px</span></label>
+          <input id="gap" type="range" min="0" max="60" step="1" value="0" />
+        </div>
+      </div>
+    </section>
+
+    <section id="viewer" class="viewer">
+      <div id="leftPane" class="pane">
+        <img id="imgL" alt="Ojo izquierdo" />
+      </div>
+      <div id="rightPane" class="pane">
+        <img id="imgR" alt="Ojo derecho" />
+      </div>
+
+      <!-- Divisor central visible sólo en modo VR -->
+      <div id="vrDivider" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Creado por Edgar Hernandez Mendoza — Visor SBS para gafas VR</p>
+    <small>
+      Consejo: entra a <b>🎟️ VR</b>, coloca el teléfono en horizontal y ajusta el paralaje con el deslizador.
+    </small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
